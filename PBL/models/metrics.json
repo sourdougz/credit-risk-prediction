@@ -1,0 +1,67 @@
+{
+    "logistic_regression": {
+        "auc_roc": 0.9662,
+        "f1_score": 0.7547,
+        "precision": 0.6494,
+        "recall": 0.9008,
+        "accuracy": 0.8997,
+        "confusion_matrix": {
+            "tn": 2236,
+            "fp": 250,
+            "fn": 51,
+            "tp": 463
+        }
+    },
+    "random_forest": {
+        "auc_roc": 0.9584,
+        "f1_score": 0.7441,
+        "precision": 0.679,
+        "recall": 0.823,
+        "accuracy": 0.903,
+        "confusion_matrix": {
+            "tn": 2286,
+            "fp": 200,
+            "fn": 91,
+            "tp": 423
+        }
+    },
+    "xgboost": {
+        "auc_roc": 0.9583,
+        "f1_score": 0.7314,
+        "precision": 0.6463,
+        "recall": 0.8424,
+        "accuracy": 0.894,
+        "confusion_matrix": {
+            "tn": 2249,
+            "fp": 237,
+            "fn": 81,
+            "tp": 433
+        }
+    },
+    "feature_importances_xgb": {
+        "repayment_score": 0.28447,
+        "credit_score": 0.23204,
+        "dti_ratio": 0.08563,
+        "employment_type_salaried": 0.06826,
+        "credit_utilisation_pct": 0.04881,
+        "employment_stability_score": 0.04832,
+        "loan_purpose_education": 0.02934,
+        "loan_purpose_home_improvement": 0.02892,
+        "loan_to_income_ratio": 0.02449,
+        "employment_months": 0.01953,
+        "loan_purpose_debt_consolidation": 0.0194,
+        "monthly_debt": 0.01609,
+        "loan_amount": 0.0154,
+        "age": 0.01429,
+        "monthly_income": 0.01359,
+        "employment_type_business": 0.01119,
+        "loan_purpose_personal": 0.01095,
+        "loan_purpose_business": 0.01065,
+        "loan_tenure_months": 0.00967,
+        "employment_type_self_employed": 0.00898,
+        "employment_type_unemployed": 0.0
+    },
+    "best_model": "random_forest",
+    "test_samples_count": 3000,
+    "train_samples_count": 12000
+}

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Credit Risk Assessment</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#assessment"
+        ><span class="brand-icon">▦</span
+        ><span>Northstar <small>Credit desk</small></span></a
+      >
+      <div class="top-meta">
+        <span class="live-dot"></span
+        ><span id="service-status">Connecting to assessment service</span
+        ><span class="divider"></span><span>Loan officer workspace</span>
+      </div>
+    </header>
+    <div class="shell">
+      <main>
+        <section class="page-heading" id="assessment">
+          <div>
+            <p class="eyebrow">UNDERWRITING / APPLICATIONS</p>
+            <h1>Credit risk assessment</h1>
+            <p class="muted">
+              Review applicant information and generate an explainable risk
+              report.
+            </p>
+          </div>
+          <label class="model-picker"
+            >Active model<select id="selected-model">
+              <option value="xgboost">XGBoost</option>
+              <option value="random_forest">Random forest</option>
+              <option value="logistic_regression">Logistic regression</option>
+            </select></label
+          >
+        </section>
+
+        <div class="quick-stats" aria-label="Assessment highlights"><span>◉ &nbsp;Explainable results</span><span>⌁ &nbsp;Three-stage review</span><span>✓ &nbsp;Local processing</span></div>
+
+        <section class="panel assessment-panel">
+          <div class="section-heading">
+            <div>
+              <h2>Applicant details</h2>
+              <p class="muted">
+                Enter the borrower’s financial and credit profile.
+              </p>
+            </div>
+            <label class="preset-picker"
+              >Load a sample profile<select id="persona">
+                <option value="">Custom application</option>
+                <option value="person_a_low_risk">Person A · lower risk</option>
+                <option value="person_b_high_risk">
+                  Person B · higher risk
+                </option>
+                <option value="person_c_medium_risk">
+                  Person C · safeguards
+                </option>
+                <option value="person_d_anomaly_typo">
+                  Person D · data anomaly
+                </option>
+              </select></label
+            >
+          </div>
+          <form id="applicant-form">
+            <div class="form-grid">
+              <fieldset>
+                <legend>Financial profile</legend>
+                <label
+                  >Monthly income <span>₹</span
+                  ><input
+                    name="monthly_income"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="60000"
+                    required
+                /></label>
+                <label
+                  >Monthly existing debt <span>₹</span
+                  ><input
+                    name="monthly_debt"
+                    type="number"
+                    min="0"
+                    step="500"
+                    value="15000"
+                    required
+                /></label>
+                <label
+                  >Requested loan amount <span>₹</span
+                  ><input
+                    name="loan_amount"
+                    type="number"
+                    min="10000"
+                    step="5000"
+                    value="300000"
+                    required
+                /></label>
+                <label
+                  >Loan purpose<select name="loan_purpose">
+                    <option value="personal">Personal</option>
+                    <option value="home_improvement">Home improvement</option>
+                    <option value="education">Education</option>
+                    <option value="business">Business</option>
+                    <option value="debt_consolidation">
+                      Debt consolidation
+                    </option>
+                  </select></label
+                >
+              </fieldset>
+              <fieldset>
+                <legend>Credit &amp; repayment</legend>
+                <label
+                  >Credit bureau score <span id="score-value">700</span
+                  ><input
+                    name="credit_score"
+                    type="range"
+                    min="300"
+                    max="850"
+                    value="700"
+                /></label>
+                <label
+                  >Credit utilisation <span id="util-value">35%</span
+                  ><input
+                    name="credit_utilisation_pct"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="35"
+                /></label>
+                <label
+                  >Repayment history<select name="repayment_history">
+                    <option value="positive">Positive</option>
+                    <option value="mostly_positive" selected>
+                      Mostly positive
+                    </option>
+                    <option value="irregular">Irregular</option>
+                    <option value="poor">Poor</option>
+                  </select></label
+                >
+                <label
+                  >Loan tenure<select name="loan_tenure_months">
+                    <option>12</option>
+                    <option>24</option>
+                    <option selected>36</option>
+                    <option>48</option>
+                    <option>60</option>
+                    <option>84</option></select
+                  ><small class="field-hint">Months</small></label
+                >
+              </fieldset>
+              <fieldset>
+                <legend>Employment &amp; applicant</legend>
+                <label
+                  >Age <span>years</span
+                  ><input
+                    name="age"
+                    type="number"
+                    min="18"
+                    max="85"
+                    value="32"
+                    required
+                /></label>
+                <label
+                  >Employment type<select name="employment_type">
+                    <option value="salaried">Salaried</option>
+                    <option value="self_employed">Self-employed</option>
+                    <option value="business">Business owner</option>
+                    <option value="unemployed">Unemployed</option>
+                  </select></label
+                >
+                <label
+                  >Employment tenure<input
+                    name="employment_months"
+                    type="number"
+                    min="0"
+                    max="480"
+                    value="24"
+                    required
+                  /><small class="field-hint">Months</small></label
+                >
+              </fieldset>
+            </div>
+            <div class="affordability" aria-live="polite">
+              <div class="affordability-copy"><span class="eyebrow">LIVE SNAPSHOT</span><strong id="dti-value">25%</strong><small>Debt-to-income ratio</small></div>
+              <div class="affordability-track"><div id="dti-fill"></div></div>
+              <p id="affordability-note" class="muted">Add applicant details to see a quick affordability snapshot.</p>
+            </div>
+            <div class="form-actions">
+              <span class="muted"
+                >Applicant data is processed by the local assessment API.</span
+              ><button
+                class="button primary"
+                id="evaluate-button"
+                type="submit"
+              >
+                Run assessment <span>→</span>
+              </button>
+            </div>
+          </form>
+        </section>
+        <div id="assessment-message" class="message hidden" role="status"></div>
+        <section id="results" class="hidden"></section>
+
+        <footer>
+          Northstar Credit Desk <span>AI assisted review · Human decision required</span>
+        </footer>
+      </main>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
